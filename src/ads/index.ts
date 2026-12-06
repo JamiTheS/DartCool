@@ -39,7 +39,7 @@ import mobileAds, {
  * soumettre à l'App Store** : c'est un outil de mise au point, pas une
  * fonctionnalité.
  */
-export const ADS_DEBUG = true;
+export const ADS_DEBUG = false;
 
 /** En développement, les identifiants officiels de test de Google. */
 const INTERSTITIAL_UNIT_ID = __DEV__
