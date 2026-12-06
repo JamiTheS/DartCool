@@ -90,8 +90,8 @@ Moyenne à trois fléchettes, moyenne des neuf premières, meilleure volée, 180
 LA TABLE DES SORTIES
 De 170 à 2, le chemin conseillé en sortie double, consultable à tout moment — plus les règles complètes des dix modes et le lexique des fléchettes.
 
-GRATUIT, HORS LIGNE, SANS COMPTE
-Aucune publicité, aucun abonnement, aucun achat intégré. Aucune inscription, aucune donnée collectée : tout reste sur votre téléphone, et l'app fonctionne sans connexion — pratique dans un bar où le réseau ne passe pas.
+GRATUIT, SANS COMPTE
+Aucun abonnement, aucun achat intégré, aucune inscription. Vos joueurs, vos parties et vos statistiques restent sur votre téléphone. L'app est financée par la publicité : une annonce peut s'afficher au lancement d'une partie, jamais pendant que vous jouez.
 ```
 
 ## Mots-clés (100 car. max, séparés par des virgules, sans espace)
