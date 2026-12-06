@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { showBeforeMatch } from '@/ads';
 import { BoardMark } from '@/components/BoardInput';
 import { Trophy } from '@/components/icons';
 import { Btn, Card, Divider, Label, Screen, TopBar } from '@/components/ui';
@@ -32,9 +33,20 @@ export default function Summary() {
   const winnerColor =
     match.players.find((p) => p.id === winner.playerId)?.color ?? C.pink;
 
-  const goRematch = () => {
+  /**
+   * Une revanche est un lancement de partie comme un autre : la pub s'y
+   * applique. `showBeforeMatch` résout toujours, avec ou sans pub.
+   */
+  const goRematch = async () => {
+    await showBeforeMatch();
     const m = rematch();
     if (m) router.replace('/match');
+  };
+
+  /** Revenir à l'accueil n'est pas un lancement : aucune pub ici. */
+  const goHome = () => {
+    abandonMatch();
+    router.replace('/');
   };
 
   return (
@@ -42,10 +54,7 @@ export default function Summary() {
       <TopBar
         title="Résultat"
         subtitle={match.title}
-        onBack={() => {
-          abandonMatch();
-          router.replace('/');
-        }}
+        onBack={goHome}
       />
 
       <ScrollView contentContainerStyle={{ padding: SP.md, paddingBottom: SP.xl, gap: SP.md }}>
@@ -91,14 +100,7 @@ export default function Summary() {
 
         <View style={{ gap: SP.xs }}>
           <Btn label="Revanche" onPress={goRematch} big />
-          <Btn
-            label="Changer de mode"
-            variant="ghost"
-            onPress={() => {
-              abandonMatch();
-              router.replace('/');
-            }}
-          />
+          <Btn label="Changer de mode" variant="ghost" onPress={goHome} />
         </View>
 
         <Text style={[T.small, { textAlign: 'center', color: C.ink3 }]}>
